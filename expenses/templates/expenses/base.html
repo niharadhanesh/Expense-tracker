@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Expense Tracker</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 720px; margin: 2rem auto; padding: 0 1rem; color: #222; }
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+    th, td { padding: .5rem; border-bottom: 1px solid #ddd; text-align: left; }
+    input, select, button { padding: .4rem; font: inherit; }
+    form.inline { display: inline; }
+  </style>
+</head>
+<body>
+  <h1>Expense Tracker</h1>
+  {% block content %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,38 @@
+{% extends "expenses/base.html" %}
+{% block content %}
+<form method="post">
+  {% csrf_token %}
+  {{ form.as_p }}
+  <button type="submit">Add expense</button>
+</form>
+
+<p>
+  Filter: <a href="{% url 'expense_list' %}">All</a>
+  {% for value, label in categories %}
+    | <a href="?category={{ value }}">{% if value == selected %}<strong>{{ label }}</strong>{% else %}{{ label }}{% endif %}</a>
+  {% endfor %}
+</p>
+
+<h2>Total: ₹{{ total }}</h2>
+
+<table>
+  <tr><th>Date</th><th>Title</th><th>Category</th><th>Amount</th><th></th></tr>
+  {% for expense in expenses %}
+    <tr>
+      <td>{{ expense.date }}</td>
+      <td>{{ expense.title }}</td>
+      <td>{{ expense.get_category_display }}</td>
+      <td>₹{{ expense.amount }}</td>
+      <td>
+        <a href="{% url 'expense_edit' expense.pk %}">Edit</a>
+        <form class="inline" method="post" action="{% url 'expense_delete' expense.pk %}">
+          {% csrf_token %}
+          <button type="submit" onclick="return confirm('Delete this expense?')">Delete</button>
+        </form>
+      </td>
+    </tr>
+  {% empty %}
+    <tr><td colspan="5">No expenses yet.</td></tr>
+  {% endfor %}
+</table>
+{% endblock %}
